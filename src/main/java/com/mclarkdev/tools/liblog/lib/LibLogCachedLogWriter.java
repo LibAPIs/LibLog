@@ -6,6 +6,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
  * LibLog // LibLogCachedLogWriter
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public abstract class LibLogCachedLogWriter extends LibLogWriter {
 
@@ -130,10 +132,15 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 	 */
 	public synchronized boolean flush() {
 
+		// while the queue has messages
 		while (!messageCache.isEmpty()) {
+
+			// try to write the first message
 			if (!stream.write(messageCache.peek())) {
 				return false;
 			}
+
+			// remove the message
 			messageCache.remove();
 			messagesProcessed++;
 		}
@@ -148,7 +155,6 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 	public void write(LibLogMessage message) {
 		String logLine = (debug) ? //
 				message.buildDebugLine() : message.buildLogLine();
-
 		cache(logLine);
 	}
 }

@@ -11,6 +11,8 @@ import com.mclarkdev.tools.liblog.LibLog;
 
 /**
  * LibLog // LibLogTCPStream
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibLogTCPStream implements LibLogStream {
 

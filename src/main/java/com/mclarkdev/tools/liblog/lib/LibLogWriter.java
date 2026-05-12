@@ -6,6 +6,8 @@ import com.mclarkdev.tools.liblog.LibLog;
 
 /**
  * LibLog // LibLogWriter
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public abstract class LibLogWriter {
 

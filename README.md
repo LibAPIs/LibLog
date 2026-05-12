@@ -17,7 +17,7 @@ Include the library in your project by adding the following dependency to your p
 <dependency>
 	<groupId>com.mclarkdev.tools</groupId>
 	<artifactId>liblog</artifactId>
-	<version>1.6.7</version>
+	<version>1.7.0</version>
 </dependency>
 ```
 

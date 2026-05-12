@@ -14,6 +14,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * LibLog // LibLogConfig
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibLogConfig {
 

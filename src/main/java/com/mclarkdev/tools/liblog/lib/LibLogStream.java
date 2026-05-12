@@ -2,6 +2,8 @@ package com.mclarkdev.tools.liblog.lib;
 
 /**
  * LibLog // LibLogStream
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public interface LibLogStream {
 

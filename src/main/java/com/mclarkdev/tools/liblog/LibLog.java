@@ -15,6 +15,8 @@ import com.mclarkdev.tools.liblog.writer.LibLogUDPWriter;
  * LibLog // LibLog
  * 
  * A basic application logger.
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibLog {
 

@@ -3,11 +3,15 @@ package com.mclarkdev.tools.liblog.lib;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.mclarkdev.tools.liblog.LibLog;
 
 /**
  * LibLog // LibLogMessage
+ * 
+ * @author Matthew R. Clark (MClarkDev.com, 2021-2026)
  */
 public class LibLogMessage {
 
@@ -29,6 +33,8 @@ public class LibLogMessage {
 	private final String className;
 	private final long classLine;
 
+	private HashMap<String, String> extras;
+
 	/**
 	 * Build a new LibLogMessage.
 	 * 
@@ -44,6 +50,7 @@ public class LibLogMessage {
 		this.level = level;
 		this.facility = facility;
 		this.tossed = tossed;
+		this.extras = null;
 
 		StackTraceElement[] trace = Thread.currentThread().getStackTrace();
 
@@ -138,6 +145,25 @@ public class LibLogMessage {
 	}
 
 	/**
+	 * Returns the logged extras string for the message.
+	 * 
+	 * @return extras as a string
+	 */
+	public String getLoggedExtrasString() {
+		if (extras == null) {
+			return null;
+		}
+
+		String extraString = "";
+		for (Map.Entry<String, String> entry : extras.entrySet()) {
+			extraString += String.format(//
+					" -- %s : %s\n", entry.getKey(), entry.getValue());
+		}
+
+		return extraString;
+	}
+
+	/**
 	 * Returns the class name that invoked the log operation.
 	 * 
 	 * @return name of calling class
@@ -153,6 +179,20 @@ public class LibLogMessage {
 	 */
 	public long getLoggedLineNumber() {
 		return classLine;
+	}
+
+	/**
+	 * Add optional key / value pairs to the message.
+	 * 
+	 * @param key   the message key
+	 * @param value the message body
+	 */
+	public void addExtra(String key, String value) {
+		if (extras == null) {
+			extras = new HashMap<>();
+		}
+
+		extras.put(key, value);
 	}
 
 	/**

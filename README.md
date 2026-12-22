@@ -17,7 +17,7 @@ Include the library in your project by adding the following dependency to your p
 <dependency>
 	<groupId>com.mclarkdev.tools</groupId>
 	<artifactId>liblog</artifactId>
-	<version>1.7.0</version>
+	<version>1.7.1-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -58,7 +58,7 @@ String lang = LibArgs.instance().getString(//
 
 // Load localized message codes
 LibLog._logF("Loading Language Pack: %s", lang);
-LibLog.loadStrings(ServerLauncher.class.getResourceAsStream(//
+LibLog.cfg().loadStrings(ServerLauncher.class.getResourceAsStream(//
 		String.format("/strings/codes.%s.properties", lang)));
 ```
 

@@ -38,6 +38,7 @@ public class LibLogFileWriter extends LibLogWriter {
 	}
 
 	private final File logDir;
+	private final Timer logTimer = new Timer("LibLog file rotation", true);
 	private final String logPath;
 
 	private final ConcurrentHashMap<String, PrintWriter> logFiles;
@@ -57,8 +58,6 @@ public class LibLogFileWriter extends LibLogWriter {
 	@Override
 	public void setup() {
 
-		// TODO move this / make static
-		Timer logTimer = new Timer();
 
 		logDir.mkdirs();
 
@@ -151,6 +150,7 @@ public class LibLogFileWriter extends LibLogWriter {
 
 	@Override
 	public void shutdown() {
+		logTimer.cancel();
 		for (Map.Entry<String, PrintWriter> entry : logFiles.entrySet()) {
 			entry.getValue().close();
 			logFiles.remove(entry.getKey());

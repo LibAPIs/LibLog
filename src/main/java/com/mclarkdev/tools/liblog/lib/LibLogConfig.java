@@ -66,7 +66,7 @@ public class LibLogConfig {
 	/**
 	 * Returns a set of all log writers.
 	 * 
-	 * @return all log writer
+	 * @return the live set of writers
 	 */
 	public Set<LibLogWriter> loggers() {
 		return logWriters;
@@ -189,9 +189,9 @@ public class LibLogConfig {
 	}
 
 	/**
-	 * Remove a log receiver.
+	 * Removes a writer without shutting it down.
 	 * 
-	 * @param logger remove a custom LogWriter
+	 * @param logger writer to remove, or {@code null} to remove all writers
 	 */
 	public void removeLogger(LibLogWriter logger) {
 		if (logger == null) {
@@ -201,6 +201,14 @@ public class LibLogConfig {
 		}
 	}
 
+	/**
+	 * Reads {@code LOG_NAME} (default {@code server}) and semicolon-separated
+	 * {@code LOG_STREAMS} URIs (default {@code console:/}). Setting {@code LOG_CODES}
+	 * prefixes localized messages with their lookup codes. Writers are created
+	 * when the corresponding schemes are registered.
+	 *
+	 * @return a new configuration without registered writers
+	 */
 	public static LibLogConfig create() {
 		return new LibLogConfig();
 	}

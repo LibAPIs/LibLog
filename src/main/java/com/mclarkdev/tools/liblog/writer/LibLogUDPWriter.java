@@ -18,15 +18,28 @@ import com.mclarkdev.tools.liblog.lib.LibLogWriter;
  */
 public class LibLogUDPWriter extends LibLogWriter {
 
+	/**
+	 * Identifies this writer for registration.
+	 *
+	 * @return the {@code udp} scheme
+	 */
 	public static String scheme() {
 		return "udp";
 	}
 
+	/** Socket used for outgoing datagrams, cleared on shutdown. */
 	protected DatagramSocket logSocket = null;
 
 	private final int logPort;
 	private final InetAddress logAddr;
 
+	/**
+	 * Opens a socket to send each formatted line in one datagram.
+	 *
+	 * @param uri UDP destination with host and port
+	 * @throws UnknownHostException if host lookup fails
+	 * @throws SocketException if the local socket cannot be opened
+	 */
 	public LibLogUDPWriter(URI uri) throws UnknownHostException, SocketException {
 		super(uri);
 

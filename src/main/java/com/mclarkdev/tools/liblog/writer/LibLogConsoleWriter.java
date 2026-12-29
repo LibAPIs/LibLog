@@ -13,12 +13,22 @@ import com.mclarkdev.tools.liblog.lib.LibLogWriter;
  */
 public class LibLogConsoleWriter extends LibLogWriter {
 
+	/**
+	 * Identifies this writer for registration.
+	 *
+	 * @return the {@code console} scheme
+	 */
 	public static String scheme() {
 		return "console";
 	}
 
 	private final PrintStream out;
 
+	/**
+	 * Captures the current standard output stream.
+	 *
+	 * @param uri console URI with optional debug formatting
+	 */
 	public LibLogConsoleWriter(URI uri) {
 		super(uri);
 

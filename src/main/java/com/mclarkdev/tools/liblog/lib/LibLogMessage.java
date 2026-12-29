@@ -15,10 +15,19 @@ import com.mclarkdev.tools.liblog.LibLog;
  */
 public class LibLogMessage {
 
+	/** Severity recorded with each message. */
 	public enum LogLevel {
-		DEBUG, INFO, WARN, ERROR;
+		/** Diagnostic details. */
+		DEBUG,
+		/** Informational event. */
+		INFO,
+		/** Potential problem. */
+		WARN,
+		/** Failure. */
+		ERROR;
 	}
 
+	/** Shared timestamp formatter using {@code YYYYMMdd HH:mm:ss} (week-based year). */
 	public static final SimpleDateFormat _DFORMAT = //
 			new SimpleDateFormat("YYYYMMdd HH:mm:ss");
 
@@ -38,6 +47,7 @@ public class LibLogMessage {
 	/**
 	 * Build a new LibLogMessage.
 	 * 
+	 * @param level    severity of the event
 	 * @param facility log facility
 	 * @param message  log message
 	 * @param tossed   optional throwable
@@ -74,7 +84,7 @@ public class LibLogMessage {
 	/**
 	 * Returns the time-stamp of message generation.
 	 * 
-	 * @return the time
+	 * @return creation time in milliseconds since the Unix epoch
 	 */
 	public long getTime() {
 		return time;
@@ -108,7 +118,7 @@ public class LibLogMessage {
 	}
 
 	/**
-	 * Returns the message passed to the logger.
+	 * Returns the message including the stack trace when a throwable was supplied.
 	 * 
 	 * @return the message
 	 */
@@ -128,7 +138,7 @@ public class LibLogMessage {
 	/**
 	 * Returns the logged throwable wrapped with header / footer.
 	 * 
-	 * @return throwable as a string
+	 * @return formatted stack trace or {@code null} if no throwable was supplied
 	 */
 	public String getLoggedThrowableString() {
 		if (tossed == null) {
@@ -147,7 +157,7 @@ public class LibLogMessage {
 	/**
 	 * Returns the logged extras string for the message.
 	 * 
-	 * @return extras as a string
+	 * @return formatted fields or {@code null} if no fields were added
 	 */
 	public String getLoggedExtrasString() {
 		if (extras == null) {
@@ -225,18 +235,21 @@ public class LibLogMessage {
 	}
 
 	/**
-	 * Returns a runtime exception with the logged message as the cause.
-	 * 
-	 * @return the log message as an exception
+	 * Creates an exception with the logged text, including any formatted stack trace.
+	 *
+	 * @return a new runtime exception with no cause set
 	 */
 	public RuntimeException asException() {
 		return asException(RuntimeException.class);
 	}
 
 	/**
-	 * Returns user defined exception type with the logged message as the cause.
-	 * 
-	 * @return the log message as an exception
+	 * Constructs an exception from the logged text without setting its cause.
+	 *
+	 * @param <T> exception type to construct
+	 * @param clazz class with a public single-String constructor
+	 * @return a new exception containing the logged text
+	 * @throws RuntimeException if the constructor cannot be found or invoked
 	 */
 	public <T extends Exception> T asException(Class<T> clazz) {
 		try {

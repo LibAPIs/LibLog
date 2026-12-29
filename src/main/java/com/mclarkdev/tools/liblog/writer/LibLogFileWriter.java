@@ -24,15 +24,29 @@ import com.mclarkdev.tools.liblog.lib.LibLogWriter;
  */
 public class LibLogFileWriter extends LibLogWriter {
 
+	/**
+	 * Identifies this writer for registration.
+	 *
+	 * @return the {@code file} scheme
+	 */
 	public static String scheme() {
 		return "file";
 	}
 
+	/** One second in milliseconds. */
 	public static final long _1S = (1000);
+	/** One minute in milliseconds. */
 	public static final long _1M = (_1S * 60);
+	/** One hour in milliseconds. */
 	public static final long _1H = (_1M * 60);
+	/** One 24-hour day in milliseconds. */
 	public static final long _1D = (_1H * 24);
 
+	/**
+	 * Formats the current time for log file naming.
+	 *
+	 * @return timestamp in the shared log format
+	 */
 	public static String getTime() {
 		return LibLogMessage._DFORMAT.format(Calendar.getInstance().getTime());
 	}
@@ -43,6 +57,12 @@ public class LibLogFileWriter extends LibLogWriter {
 
 	private final ConcurrentHashMap<String, PrintWriter> logFiles;
 
+	/**
+	 * Appends to dated files by facility. Setup schedules rotation at the next
+	 * local midnight and every 24 hours thereafter.
+	 *
+	 * @param uri file URI whose path selects the directory, with {@code /} selecting {@code logs}
+	 */
 	public LibLogFileWriter(URI uri) {
 		super(uri);
 
@@ -70,11 +90,22 @@ public class LibLogFileWriter extends LibLogWriter {
 		LibLog.logF("logger", "First log rotate in %dms.", rotate);
 	}
 
+	/**
+	 * Returns the destination for all facilities.
+	 *
+	 * @return configured log directory
+	 */
 	public final File getLogDir() {
 
 		return logDir;
 	}
 
+	/**
+	 * Closes one open file. A later write reopens the facility.
+	 *
+	 * @param facility name of an open log
+	 * @throws NullPointerException if the facility has no open file
+	 */
 	public void closeLog(String facility) {
 
 		PrintWriter log = logFiles.get(facility);
@@ -84,6 +115,7 @@ public class LibLogFileWriter extends LibLogWriter {
 		}
 	}
 
+	/** Closes all open facility files without cancelling the rotation timer. */
 	public void closeLogs() {
 		for (Map.Entry<String, PrintWriter> entry : logFiles.entrySet()) {
 			closeLog(entry.getKey());

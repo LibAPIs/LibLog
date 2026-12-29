@@ -14,12 +14,15 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 	private static final int FLUSH_DELAY = 1000;
 
 	// The log stream
+	/** Destination for queued log lines. */
 	protected final LibLogStream stream;
 
 	// Max number of messages to cache
+	/** Maximum number of lines retained before the oldest is dropped. */
 	protected final int messageCacheMax;
 
 	// The log message cache
+	/** Pending lines in submission order. */
 	protected final Queue<String> messageCache;
 
 	// Counters for processed / dropped
@@ -55,6 +58,13 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 		}
 	};
 
+	/**
+	 * Creates a queue for up to 500,000 lines. Call {@link #setup()} to start
+	 * periodic flushing. Shutdown stops the worker without a final flush.
+	 *
+	 * @param uri writer destination and formatting options
+	 * @param stream destination for formatted lines
+	 */
 	public LibLogCachedLogWriter(URI uri, LibLogStream stream) {
 		super(uri);
 
@@ -101,7 +111,7 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 	}
 
 	/**
-	 * Returns the number of messages dropped from the cached.
+	 * Returns the number of messages dropped when the queue exceeded its limit.
 	 * 
 	 * @return number of messages dropped
 	 */
@@ -126,9 +136,10 @@ public abstract class LibLogCachedLogWriter extends LibLogWriter {
 	}
 
 	/**
-	 * Implemented method to flush all messages to their destination.
-	 * 
-	 * @return all messages flushed
+	 * Writes queued lines in order, stopping when the stream rejects a line.
+	 *
+	 * @return {@code true} if drained, or {@code false} if a write failed
+	 *         and the rejected line remains queued for retry
 	 */
 	public synchronized boolean flush() {
 

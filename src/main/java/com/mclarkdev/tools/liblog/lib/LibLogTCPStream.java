@@ -16,6 +16,7 @@ import com.mclarkdev.tools.liblog.LibLog;
  */
 public class LibLogTCPStream implements LibLogStream {
 
+	/** Current connection, or {@code null} before connecting or after disconnecting. */
 	protected Socket logSocket = null;
 
 	private final int logPort;

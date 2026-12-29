@@ -20,12 +20,20 @@ public abstract class LibLogWriter {
 		return null;
 	}
 
+	/** Destination and options supplied to this writer. */
 	protected final URI uri;
 
+	/** URI scheme used to select the writer. */
 	protected final String scheme;
 
+	/** Whether to include the calling class and line number in formatted output. */
 	protected final boolean debug;
 
+	/**
+	 * Reads the scheme and enables debug formatting for the exact query {@code debug}.
+	 *
+	 * @param uri destination URI, optionally ending in {@code ?debug}
+	 */
 	public LibLogWriter(URI uri) {
 
 		this.uri = uri;
